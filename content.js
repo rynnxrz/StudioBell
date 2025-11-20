@@ -49,14 +49,14 @@ function unlockAudio() {
     const p = audio.play();
     if (p !== undefined) {
         p.then(() => {
-            console.log("[AI Studio Sound] Audio unlocked successfully.");
+            console.log("[StudioBell] Audio unlocked successfully.");
             audio.pause();
             audioUnlockDone = true;
             // Remove listener
             document.removeEventListener('click', unlockAudio);
             document.removeEventListener('keydown', unlockAudio);
         }).catch((e) => {
-            console.log("[AI Studio Sound] Audio unlock attempt failed (expected if no interaction yet):", e);
+            console.log("[StudioBell] Audio unlock attempt failed (expected if no interaction yet):", e);
         });
     }
 }
@@ -67,18 +67,18 @@ document.addEventListener('keydown', unlockAudio);
 
 function playNotificationSound() {
     if (isMuted) {
-        console.log("[AI Studio Sound] Muted. Skipping sound.");
+        console.log("[StudioBell] Muted. Skipping sound.");
         return;
     }
 
     try {
         let audio;
         if (customSoundData) {
-            console.log("[AI Studio Sound] Playing custom sound.");
+            console.log("[StudioBell] Playing custom sound.");
             audio = new Audio(customSoundData);
         } else {
             const soundUrl = chrome.runtime.getURL("spirit_orb.mp3");
-            console.log("[AI Studio Sound] Playing default Spirit Orb MP3.");
+            console.log("[StudioBell] Playing default Spirit Orb MP3.");
             audio = new Audio(soundUrl);
         }
 
@@ -88,24 +88,24 @@ function playNotificationSound() {
 
         if (playPromise !== undefined) {
             playPromise.catch(error => {
-                console.error("[AI Studio Sound] Audio playback failed details:", {
+                console.error("[StudioBell] Audio playback failed details:", {
                     name: error.name,
                     message: error.message,
                     code: error.code
                 });
 
                 if (error.name === 'NotAllowedError') {
-                    console.warn("[AI Studio Sound] Autoplay blocked. User interaction required. Please click somewhere on the page.");
+                    console.warn("[StudioBell] Autoplay blocked. User interaction required. Please click somewhere on the page.");
                 } else if (error.name === 'NotSupportedError') {
-                    console.error("[AI Studio Sound] Audio format not supported or file not found.");
+                    console.error("[StudioBell] Audio format not supported or file not found.");
                 }
             });
         }
     } catch (e) {
         if (e.message && e.message.includes('Extension context invalidated')) {
-            console.log("[AI Studio Sound] Extension context invalidated. Please refresh the page.");
+            console.log("[StudioBell] Extension context invalidated. Please refresh the page.");
         } else {
-            console.error("[AI Studio Sound] Error playing sound:", e);
+            console.error("[StudioBell] Error playing sound:", e);
         }
     }
 }

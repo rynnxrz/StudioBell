@@ -1,4 +1,4 @@
-# AI Studio Sound Notification
+# StudioBell
 
 This Chrome extension plays a sound notification when Google AI Studio finishes generating a response.
 

@@ -6,7 +6,9 @@
   "content_scripts": [
     {
       "matches": [
-        "https://aistudio.google.com/*"
+        "https://aistudio.google.com/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
       ],
       "js": [
         "content.js"
@@ -16,13 +18,19 @@
   "background": {
     "service_worker": "background.js"
   },
+  "icons": {
+    "128": "Frame 2.png"
+  },
   "web_accessible_resources": [
     {
       "resources": [
-        "spirit_orb.mp3"
+        "spirit_orb.mp3",
+        "AchievmentSound1.ogg"
       ],
       "matches": [
-        "https://aistudio.google.com/*"
+        "https://aistudio.google.com/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
       ]
     }
   ],

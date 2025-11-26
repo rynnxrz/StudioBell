@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "StudioBell",
-  "version": "1.0",
-  "description": "Plays a sound when Google AI Studio finishes generating a response.",
+  "version": "1.1",
+  "description": "Plays a notification sound when Google AI Studio or ChatGPT finishes generating a response.",
   "content_scripts": [
     {
       "matches": [
